@@ -1,0 +1,30 @@
+# EU E-Invoice Validator CLI (UBL 2.1 / Factur-X / EN 16931)
+
+Zero-dependency Python 3 CLI and GitHub Actions template to validate European B2B electronic invoices (**UBL 2.1**, **Peppol BIS Billing 3.0**, **Factur-X / CII**, **EN 16931**) and convert nested invoice XML into clean accounting JSON.
+
+Built for teams preparing for **2026–2027 EU e-invoicing mandates** (France, Germany, Belgium, Poland, EU ViDA).
+
+- **RapidAPI Listing (Free Tier available)**: https://rapidapi.com/MateiDeSaintLeger/api/eu-e-invoice-factur-x-ubl-validator-api
+- **Developer Portal**: https://kai-docs.kai-apis.workers.dev
+
+## Quickstart
+
+```bash
+export RAPIDAPI_KEY="YOUR_RAPIDAPI_KEY"
+
+# Validate EN 16931 structure, VAT breakdown, currency & totals
+python3 einvoice_cli.py validate sample_invoice_ubl21.xml
+
+# Convert UBL 2.1 XML to clean normalized JSON
+python3 einvoice_cli.py to-json sample_invoice_ubl21.xml
+```
+
+## Security & Hardening
+
+- Stateless HTTPS endpoint with XXE, DTD entity expansion, and billion-laughs protection
+- Deterministic cent-level arithmetic checks (no floating-point VAT rounding drift)
+- Zero external Python dependencies (Python stdlib only)
+
+## License
+
+MIT
