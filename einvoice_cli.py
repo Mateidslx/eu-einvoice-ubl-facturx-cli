@@ -28,8 +28,10 @@ def call_api(endpoint: str, xml_content: str, api_key: str) -> dict:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
+        body = exc.read().decode("utf-8", errors="replace")[:300]
         raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Request failed: {exc}") from exc
 
 
 def main() -> int:
@@ -49,11 +51,21 @@ def main() -> int:
         print(f"Get a free API key at https://rapidapi.com/MateiDeSaintLeger/api/eu-e-invoice-factur-x-ubl-validator-api", file=sys.stderr)
         return 2
 
+    if not os.path.isfile(args.xml_file):
+        print(f"Error: file not found: {args.xml_file}", file=sys.stderr)
+        return 2
+    if os.path.getsize(args.xml_file) > 256 * 1024:
+        print("Error: XML file exceeds 256 KB limit.", file=sys.stderr)
+        return 2
     with open(args.xml_file, "r", encoding="utf-8") as fh:
         xml_content = fh.read()
 
     endpoint = "/v2/einvoice/validate-ubl" if args.command == "validate" else "/v2/einvoice/xml-to-json"
-    result = call_api(endpoint, xml_content, api_key)
+    try:
+        result = call_api(endpoint, xml_content, api_key)
+    except RuntimeError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
     print(json.dumps(result, indent=2, ensure_ascii=False))
     if args.command == "validate" and result.get("valid") is False:
         return 1

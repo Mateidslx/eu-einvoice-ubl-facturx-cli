@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - '**.xml'
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
