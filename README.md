@@ -35,3 +35,12 @@ python3 einvoice_cli.py to-json sample_invoice_ubl21.xml
 ## License
 
 MIT
+
+---
+
+## Related Production Tools (Free Tiers Included)
+
+- **MCP Server on PyPI (`uvx mcp-ai-guardrails` v0.4.0):** includes `validate_eu_einvoice` + 9 more deterministic guardrails — [PyPI](https://pypi.org/project/mcp-ai-guardrails/) · [GitHub](https://github.com/Mateidslx/mcp-ai-guardrails-server)
+- **Zero-Chromium A4 Invoice PDF & SEPA QR API:** ~35ms exact Decimal math, EU VAT — [Starters](https://github.com/Mateidslx/zero-chromium-invoice-pdf-starter)
+- **Sub-60ms Disposable Email & Trial-Abuse Blocker:** 12,729+ burner domains + live DoH MX — [Starters](https://github.com/Mateidslx/disposable-email-blocker-starter)
+- **Zero-Key Browser Sandbox (7 live tools, no signup):** [kai-docs.kai-apis.workers.dev](https://kai-docs.kai-apis.workers.dev/)
